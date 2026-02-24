@@ -1,5 +1,5 @@
 import _knex from "knex";
-import knexConfig from "#config/knex/knexfile.js";
+import knexConfig from "@/config/knex/knexfile";
 
 const knex = _knex(knexConfig);
 export default knex;
@@ -26,11 +26,11 @@ function logMigrationList(list: [{ name: string }[], { file: string }[]]) {
 }
 
 function logSeedRun(result: [string[]]) {
-    if(result[0].length === 0) {
+    if (result[0].length === 0) {
         console.log("No seeds to run");
     }
     console.log(`Ran ${result[0].length} seed files`);
-    for(const seed of result[0]) {
+    for (const seed of result[0]) {
         console.log("- " + seed?.split(/\/|\\/).pop());
     }
     // Ran 5 seed files
@@ -61,7 +61,7 @@ export const migrate = {
             console.error("Please provide a migration name");
             process.exit(1);
         }
-        console.log(await knex.migrate.make(name, { extension: "js" }));
+        console.log(await knex.migrate.make(name, { extension: "ts" }));
     },
 };
 

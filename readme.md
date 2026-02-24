@@ -1,54 +1,47 @@
-# Шаблон для выполнения тестового задания
+# WB Tariffs Tracker
+
+Сервис для автоматического получения информации о тарифах Wildberries и синхронизации с Google Sheets.
 
 ## Описание
-Шаблон подготовлен для того, чтобы попробовать сократить трудоемкость выполнения тестового задания.
 
-В шаблоне настоены контейнеры для `postgres` и приложения на `nodejs`.  
-Для взаимодействия с БД используется `knex.js`.  
-В контейнере `app` используется `build` для приложения на `ts`, но можно использовать и `js`.
+Приложение выполняет две основные задачи:
+1. **Ежечасное получение данных** о тарифах коробов через WB API и сохранение их в PostgreSQL
+2. **Регулярное обновление** актуальных тарифов в Google Sheets
 
-Шаблон не является обязательным!\
-Можно использовать как есть или изменять на свой вкус.
+### Технологии
+- Node.js 22 + TypeScript
+- PostgreSQL + Knex.js
+- Docker & Docker Compose
+- Google Sheets API v4
+- Cron-задачи для автоматизации
 
-Все настройки можно найти в файлах:
-- compose.yaml
-- dockerfile
-- package.json
-- tsconfig.json
-- src/config/env/env.ts
-- src/config/knex/knexfile.ts
+## Быстрый старт
 
-## Команды:
+### Требования
+- Docker и Docker Compose
+- Git
 
-Запуск базы данных:
+### Установка и запуск
+
+1. **Клонировать репозиторий:**
 ```bash
-docker compose up -d --build postgres
+git clone https://github.com/wybin4/wb-tariffs-tracker.git
+cd wb-tariffs-tracker
+```
+2. **Создать файл .env из примера:**
+```bash
+cp .env.example .env
+```
+3. **Настроить переменные окружения в .env** - WB_API_TOKEN, GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_PRIVATE_KEY, GOOGLE_SHEET_IDS
+4. **Запустить приложение одной командой:**
+```bash
+docker compose up -d
 ```
 
-Для выполнения миграций и сидов не из контейнера:
+## Проверка работы
+
+### Health check
 ```bash
-npm run knex:dev migrate latest
+curl http://localhost:3000/health
 ```
 
-```bash
-npm run knex:dev seed run
-```
-Также можно использовать и остальные команды (`migrate make <name>`,`migrate up`, `migrate down` и т.д.)
-
-Для запуска приложения в режиме разработки:
-```bash
-npm run dev
-```
-
-Запуск проверки самого приложения:
-```bash
-docker compose up -d --build app
-```
-
-Для финальной проверки рекомендую:
-```bash
-docker compose down --rmi local --volumes
-docker compose up --build
-```
-
-PS: С наилучшими пожеланиями!

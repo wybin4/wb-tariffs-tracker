@@ -1,7 +1,8 @@
 {
     "compilerOptions": {
         "strict": true,
-        "module": "NodeNext",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
         "target": "es2017",
         "esModuleInterop": true,
         "allowJs": true,
@@ -9,20 +10,20 @@
         "skipLibCheck": true,
         "rootDir": "./src",
         "outDir": "./dist",
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
+        "baseUrl": ".",
         "paths": {
-            "#*": [
-                "./src/*",
-                "./dist/*"
+            "@/*": [
+                "./src/*"
             ]
         }
     },
     "include": [
-        "src/**/*.ts",
-        "src/**/*.js",
+        "src/**/*"
     ],
     "exclude": [
         "node_modules",
-        "src/**/*.test.*",
-        "src/**/*.spec.*"
+        "dist"
     ]
 }

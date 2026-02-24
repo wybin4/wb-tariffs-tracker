@@ -1,4 +1,4 @@
-import env from "#config/env/env.js";
+import env from "@/config/env/env";
 import { Knex } from "knex";
 import { z } from "zod";
 
@@ -36,7 +36,7 @@ const knegConfigs: Record<typeof NODE_ENV, Knex.Config> = {
         seeds: {
             stub: 'src/config/knex/seed.stub.js',
             directory: "./src/postgres/seeds",
-            extension: "js",
+            extension: "ts",
         },
     },
     production: {
@@ -60,7 +60,7 @@ const knegConfigs: Record<typeof NODE_ENV, Knex.Config> = {
             extension: "js",
         },
         seeds: {
-            stub: 'src/config/knex/seed.stub.js',
+            stub: 'dist/config/knex/seed.stub.js',
             directory: "./dist/postgres/seeds",
             extension: "js",
         },

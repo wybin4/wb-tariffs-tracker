@@ -1,5 +1,4 @@
-# provide a name if you wish
-# name: btlz-test
+name: btlz-test
 
 networks:
   postgres-net:
@@ -53,14 +52,26 @@ services:
       dockerfile: Dockerfile
 
     environment:
-      POSTGRES_HOST: postgres
-      POSTGRES_PORT: ${POSTGRES_PORT}
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      PORT: ${APP_PORT}
-      NODE_ENV: production
-
+      - NODE_ENV=production
+      - APP_PORT=${APP_PORT}
+      - LOG_LEVEL=${LOG_LEVEL}
+      
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      
+      - WB_API_URL=${WB_API_URL}
+      - WB_API_TOKEN=${WB_API_TOKEN}
+      
+      - GOOGLE_SERVICE_ACCOUNT_EMAIL=${GOOGLE_SERVICE_ACCOUNT_EMAIL}
+      - GOOGLE_PRIVATE_KEY=${GOOGLE_PRIVATE_KEY}
+      - GOOGLE_SHEET_NAME=${GOOGLE_SHEET_NAME}
+      - GOOGLE_SHEET_IDS=${GOOGLE_SHEET_IDS}
+      
+      - CRON_FETCH_WB_DATA=${CRON_FETCH_WB_DATA}
+      - CRON_UPDATE_SHEETS=${CRON_UPDATE_SHEETS}
     ports:
       - ${APP_PORT}:${APP_PORT}
 
@@ -76,5 +87,5 @@ services:
         max-size: 10m
         max-file: 5
 
-    command: [ "npm", "run", "start" ]
     restart: unless-stopped
+    

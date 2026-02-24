@@ -1,4 +1,4 @@
-import { migrate, seed } from "#postgres/knex.js";
+import { migrate, seed } from "@/postgres/knex";
 import { Command } from "commander";
 const program = new Command();
 
@@ -22,5 +22,5 @@ program.command("seed [action] [arg]").action(async (action, arg) => {
     if (action === "make") await seed.make(arg);
     process.exit(0);
 });
-program.command("default", { isDefault: true }).action(() => {});
+program.command("default", { isDefault: true }).action(() => { });
 program.parse();
